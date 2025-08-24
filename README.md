@@ -3,8 +3,7 @@
 ## Installatie
 * Open de hoofmap van de repository in Visual Studio Code (of andere editor)
 * Open een terminal-venster
-* Maak in de hoofdmap van de repository een map aan met de naam `db_data`.
-* Daarna vanuit de hoofdmap installeren met `docker-compose up`
+* Vanuit de hoofdmap installeren met `docker-compose up`
 
 Er worden 3 containers gestart:
 * Python
@@ -21,9 +20,8 @@ Er worden 3 containers gestart:
 
 ## Postgres
 * In de db_init map staat een init.sql script. Tijdens `docker compose up` wordt dit bestand gekopieerd naar de postgres server en uitgevoerd.
-* Er worden twee databases aangemaakt (tenzij de databases al bestaan, dan gebeurt er niks) en er wordt een user aangemaakt die je kunt gebruiken met Adminer. (pas passwords aan!)
-* In docker-compose.yml wordt een root-user met password gedefinieerd. (pas passwords hier ook aan!)
-* Je kunt de database ook beheren met een postgres-client op je host systeem of je kunt gebruik maken van Adminer.
+* Er worden 1 database aangemaakt en er wordt een user aangemaakt die je kunt gebruiken met Adminer. (pas eventueel passwords aan!)
+* In docker-compose.yml wordt een `postgres`-user (root) met password gedefinieerd. (pas passwords hier eventueel ook aan!)
 * Om er voor te zorgen dat alle data niet verloren gaat, worden de data-bestanden opgeslagen in de map db_data op het host-systeem
 * LET OP: De db_data map wordt niet meegenomen in het wegschrijven naar de repository (zie .gitignore). Als je toch een backup wilt bewaren van je database, exporteer dan je databasestructuur inclusief data in een sql-bestand en plaats dat in de hoofdmap van je repository.
 
@@ -32,3 +30,9 @@ Er worden 3 containers gestart:
 * Ga met je browser naar `http://127.0.0.1:8083`
 * Log in met de root-user en wachtwoord (zie docker-compose.yml)
 * Je kunt ook inloggen met de speciale some_user (zie /db/init.sql)
+
+
+## School database
+* Met het installeren via docker-compose wordt er een database `school` aangemaakt.
+* Log als superuser in op Adminer (student/student) en gebruik de database `school`
+* Importeer het `school_pg.sql`-script

@@ -3,9 +3,9 @@ services:
     image: postgres:17-alpine
     restart: always
     environment:
-      POSTGRES_USER: "myuser"
-      POSTGRES_PASSWORD: "secret"
-      POSTGRES_DB: "my_database"
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "secret!"
+      POSTGRES_DB: "default_db"
     volumes:
       - ./db_data:/var/lib/postgresql/data
       - ./db_init/init.sql:/docker-entrypoint-initdb.d/init.sql
